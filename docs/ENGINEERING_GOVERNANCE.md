@@ -1,70 +1,52 @@
 # Engineering Governance
 
-**Effective:** 22 November 2026. This standard replaces all earlier lane, review
-and merge rules. It is harness-neutral and contains no project-specific content;
-copy it unchanged into another repository.
+**Effective:** 14 December 2026. This policy supersedes the 22 November 2026
+engineering governance standard.
 
-## 1. Roles
+## 1. Roles and authority
 
-### Owner — final authority
+The two governance lanes are the Senior Engineer and the Project Owner.
 
-The Owner defines the task, chooses the operating mode (§2), assigns roles (§5)
-and approves merges. Only the Owner's approval authorizes a merge to `main`.
+- **Senior Engineer.** Codex is the primary engineering harness. It owns
+  routine technical decisions and may investigate, implement, test, commit to
+  dedicated sub-branches, push those branches, and open focused pull requests
+  within the authorized task.
+- **Project Owner.** The Owner retains final approval and decides material
+  product, financial, privacy, security, and destructive operational matters.
+  Obtain Owner authorization for production deployments, credential changes,
+  significant scope expansion, and external actions beyond the authorized
+  branch and pull request workflow. Existing project-specific Owner gates apply.
 
-### Main Engineer — any harness agent
+## 2. Engineering review
 
-The Main Engineer is any harness agent: OMP, Codex, Claude Code, Antigravity, or
-another harness the Owner assigns. All Main Engineers have full repository
-access, including merging to `main`, but only after the Owner's approval is on
-record.
-
-### Chief Engineer — advisory reviewer
-
-The Chief Engineer is Claude, ChatGPT, Gemini, or another advisory model the Owner
-assigns. The Chief Engineer reviews and recommends. The Chief Engineer never
-merges.
-
-## 2. Operating modes
-
-The Owner chooses one mode per task.
-
-- **Two lanes — Main Engineer + Owner.** The Main Engineer implements and opens a
-  pull request. The Owner approves.
-- **Three lanes — Main Engineer + Chief Engineer + Owner.** The Main Engineer
-  implements and opens a pull request. The Chief Engineer reviews and recommends.
-  The Owner approves.
+Internal subagent review is part of the Senior Engineer's verification.
+The Owner may request an optional, report-based ChatGPT advisory review or
+explicitly request independent verification. Merge approval remains with the Owner.
 
 ## 3. Change flow
 
-1. The Owner defines the task and chooses the mode.
-2. The Main Engineer works on a sub-branch and opens a pull request. The pull
-   request is the tracking record for the change.
-3. In three-lane mode, the Chief Engineer reviews and recommends.
-4. The Owner approves on record.
-5. The Main Engineer or the Owner merges to `main`. The Chief Engineer does not.
+1. The Senior Engineer works on a dedicated sub-branch and verifies the change.
+2. The Senior Engineer pushes the branch and opens a pull request with evidence.
+3. The Project Owner records explicit approval on the pull request before merge.
 
-No direct commits to `main`. Every change reaches `main` through a pull request
-from a sub-branch.
+Every repository change reaches `main` through a pull request from a sub-branch.
+Never commit directly to `main`.
 
 ## 4. Merge gate
 
-A merge to `main` requires the Owner's approval on record.
+A merge to `main` requires explicit Owner approval for that pull request on record.
+Approval on record is a GitHub review marked **Approve** by the Owner or an
+explicit approval comment from the Owner on the pull request. The Owner must
+post any approval given in chat on the pull request before merging.
 
-**Approval on record** means either a GitHub review marked **Approve** by the
-Owner, or an explicit approval comment by the Owner on the pull request. A chat
-verdict is not an approval on record unless the Owner posts it on the pull
-request.
+Passing tests, CI, a prior approval, agent review, or silence do not substitute
+for that approval. The Senior Engineer awaits the Owner's recorded approval
+before merging.
 
-- The Chief Engineer's recommendation is advisory input, not a merge gate.
-- Passing tests, CI, a prior approval, or silence do not substitute for the
-  Owner's approval.
-- Agent approval is not a merge gate; only the Owner approves.
+## 5. Handoffs
 
-## 5. Role assignment and switching
-
-The Owner may assign any harness as Main Engineer and any other as Chief Engineer
-at any time. A harness may move between roles between tasks. Switching roles or
-harnesses never changes the approval boundary in §4.
+The Senior Engineer remains accountable for delegated work. Handoffs record the
+working branch, reviewed changes, verification evidence, and open Owner decisions.
 
 ## 6. Standing rules
 
@@ -76,4 +58,5 @@ harnesses never changes the approval boundary in §4.
 - Do not report work as done, working or complete without evidence.
 - Read-only tasks end with `NO APPLICATION CODE CHANGES.`
 - One agent per worktree. Two agents must never edit the same worktree at once.
-- Do not commit secrets, source ebooks or private license records.
+- Preserve security and access controls. Do not expose or commit credentials, secrets,
+  source ebooks or private license records.

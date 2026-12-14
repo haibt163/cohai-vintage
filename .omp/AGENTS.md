@@ -1,16 +1,14 @@
 # OMP Agent Instructions
 
-OMP is a Main Engineer harness running whichever model providers are
-configured in OMP. Project rules are in `AGENTS.md` and `AGENTS.project.md`;
+OMP follows the project governance in `docs/ENGINEERING_GOVERNANCE.md`.
+Project rules are in `AGENTS.md` and `AGENTS.project.md`;
 hard tripwires are in `.omp/RULES.md`. This file adds only what is specific to
 OMP.
 
 ## What is specific to OMP
 
-- **Merge after Owner approval only.** Commit to a sub-branch, push it, and open
-  a pull request. OMP may merge to `main` only after the Owner's approval is on
-  record on that pull request. Never commit directly to `main`. Changing model
-  never changes this.
+- **Git and approval.** Follow the sub-branch, pull request, and Owner approval
+  rules in `docs/ENGINEERING_GOVERNANCE.md`.
 - **Skills are global.** OMP keeps its skills in its own global folder, not
   in the repository. Use them when they help. Do not add skill files to the
   repository.

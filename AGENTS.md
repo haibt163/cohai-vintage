@@ -3,7 +3,7 @@
 Project facts, sensitive boundaries and verification commands live in
 `AGENTS.project.md`, never here.
 
-It is harness-neutral. Claude Code reads `CLAUDE.md` too; OMP reads
+Codex is the Senior Engineer and primary engineering harness. Claude Code reads `CLAUDE.md` too; OMP reads
 `.omp/RULES.md` and `.omp/AGENTS.md` too. Nothing in those files overrides
 this one.
 
@@ -119,11 +119,7 @@ access. They are not equivalent.
 
 - `main` is the source of truth. Work on a sub-branch and open a pull request;
   never commit to `main`.
-- Any harness agent may serve as Main Engineer and may merge to `main` only
-  after the Owner's approval on record.
-- Chief Engineer review is advisory input, not a merge gate.
-- Passing tests, silence, a prior approval, or another agent's report is not
-  approval. Only the Owner approves.
+- Merge only after the Owner records explicit approval on the pull request.
 
 The authoritative definition is `docs/ENGINEERING_GOVERNANCE.md`. Do not
 restate it elsewhere.
@@ -149,8 +145,8 @@ A substantive task ends with a report containing:
 - files changed;
 - remaining risks, limitations and UNVERIFIED items;
 - Git state (branch, commit, PR if any);
-- handoff, including author lane and reviewer lane (or "Owner only" in
-  two-lane mode).
+- handoff, including engineering reviewer findings when applicable and open
+  Owner decisions.
 
 The task is done when the authorized scope is complete, the diff is focused,
 claims are evidence-backed, and the work is ready for the required review.

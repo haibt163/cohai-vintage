@@ -31,20 +31,19 @@ production deploy run `node scripts/verify-deployment.mjs https://<production-do
 4. Commit in logical units with messages that say what and why.
 5. Run §12. Fix failures; never bypass safeguards (e.g. the photo apply script).
 6. Push the branch and open a PR: scope, files changed, verification output, risks, UNVERIFIED items, Owner decisions.
-7. Open the pull request and request Chief Engineer review when three-lane mode is in use (§14). State the author lane and the reviewer lane (or "Owner only"). Merge only after the Owner's approval is on record (governance §4).
+7. Record engineering review findings when applicable (§14). Follow the Owner approval requirement in governance §4 before merging.
 
-## 14. Requesting and performing a Chief Engineer review
+## 14. Engineering review
 
 **Author prepares:** the pull-request link; `git status`, `git log -5 --oneline --decorate`, `git show --stat --oneline HEAD`; the §12 output (plus
 preview URL and observations for visual changes); the handoff listing UNVERIFIED items and open Owner decisions.
 
-**Reviewer** (Chief Engineer, when three-lane mode is in use) reviews the pull request directly and states what it inspected. The review is advisory:
-it informs the Owner's decision but is not the merge gate.
+**Internal reviewer** inspects the pull request and states what was checked. The Owner may request a report-based ChatGPT advisory review or explicitly request independent verification.
 
 ## 15. Merging
 
 1. Confirm the Owner's approval on record on the pull request (a GitHub review marked Approve, or an explicit approval comment by the Owner) and CI green.
-2. Merge via the pull request. Any Main Engineer or the Owner may execute the merge; the Chief Engineer never merges. Record the approval source in the PR.
+2. Merge via the pull request after approval is recorded. Record the approval source in the PR.
 3. After merge: confirm the Vercel production deployment is built from the new `main` SHA, run §16, update `PROJECT_STATUS.md`.
 
 ## 16. Release / deployment verification (Vercel)
@@ -55,7 +54,7 @@ it informs the Owner's decision but is not the merge gate.
   Open Graph image, locale `<html lang>`, 404 and the image optimiser. It is **necessary but not sufficient**: sharpness, layout, motion
   and mobile behaviour still need a human look at desktop and iPhone widths.
 - Record the deployed commit SHA (Vercel dashboard or connector) and what was observed; only then mark items VERIFIED in `PROJECT_STATUS.md`.
-- Rollback = revert the merge commit on `main` (or promote the previous Vercel deployment) and record it.
+- Obtain Owner authorization for a production rollback. Submit a revert through a pull request or promote the previous Vercel deployment with the Owner's authorization. Record the result.
 
 ## 17. Photography replacement
 
@@ -63,14 +62,14 @@ Follow `PHOTO-REPLACEMENT-GUIDE.md` exactly (put photos in `photo-inbox/` → `m
 iPhone → §12). Replace = same filename; add = new filename following the naming convention (`MEDIA-MAPPING.md`). Look in
 `archive/wordpress-recovery/2025/03/` for genuine originals first. Never bypass a failed safeguard.
 
-## 18. Switching lanes mid-task
+## 18. Handing off engineering work mid-task
 
-Commit or stash cleanly, refresh the handoff (`AI_ENGINEERING_WORKFLOW.md` §4) with current Git state and next step, then start the new lane at the fresh-session rule (`AI_ENGINEERING_WORKFLOW.md` §2). Do not let two
-agents share a worktree. Approval boundaries are identical in every lane.
+Commit or stash cleanly, refresh the handoff (`AI_ENGINEERING_WORKFLOW.md` §4) with current Git state and next step, then have the incoming agent follow the fresh-session rule (`AI_ENGINEERING_WORKFLOW.md` §2). Do not let two
+agents share a worktree. The Owner approval requirement still applies.
 
 ## 19. Applying a chat-authored change (Git bundle) — steps for the Project Owner
 
-Used when Claude Chat (or another lane without GitHub access) authored the commits. Commits keep the author's name, so the record stays honest.
+Use this procedure for a Git bundle from an explicitly authorized author without GitHub access. The commits retain the author's name.
 
 1. Download the `.bundle` file to `D:\` (or note where it is saved).
 2. Open Command Prompt (cmd) and run:
@@ -84,8 +83,8 @@ git log --oneline -5
 git push -u origin <branch-name>
 ```
 3. Open the link that `git push` prints (or go to the repository on GitHub and click **Compare & pull request**). Write in the description: what changed,
-   **Author lane: Claude Chat**, **Reviewer lane: <Chief Engineer name>, or Owner only**.
-4. Paste the review request (§20) into the reviewing lane. A Chief Engineer review is advisory. The Owner approves on the pull request (GitHub Approve or an explicit approval comment), then click **Merge pull request**.
+   the author and any engineering review findings.
+4. The Owner records approval on the pull request (GitHub Approve or an explicit approval comment). Then click **Merge pull request**.
 5. After merging, run `git switch main` then `git pull`. Vercel deploys `main` automatically; then run §16.
 
 ## 20. Prompt templates
@@ -114,7 +113,7 @@ Read: AGENTS.md, AGENTS.project.md, PROJECT_STATUS.md.
 Check only: <3-6 specific questions>. Skip items already tracked unless their status changed.
 Deliver: VERIFIED / FAILED / UNVERIFIED / Owner decision, one line plus evidence each, under <N> lines.
 ```
-**Chief Engineer review request**
+**Review request**
 ```
 Review branch <n> @ <sha>. Package attached: PR link, git status/log/show --stat,
 verification output, handoff file. Say whether your review is based on handed-over material only.
