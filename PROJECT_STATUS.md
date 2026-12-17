@@ -1,6 +1,17 @@
 # Cô Hai Vintage — Project Status
 
-## Current state — 22 November 2026
+## Current checkpoint — 14 December 2026
+
+- **VERIFIED.** Fetched `main` at `de31755`; the matching GitHub Production deployment record `7975838616` reports success. The live deployment verifier passed **48/48**, including icon URLs, bilingual rendering, routes, and image optimization.
+- **VERIFIED.** Chromium loaded Home, Shop and the Concorde product page at 390, 768 and 1280 px without document-width overflow. Local lint, typecheck, media and translation checks passed.
+- **FAILED.** The live site reports Next.js 16.4.3. The local production build on that version stopped on a known-vulnerability warning. The separate Next.js 16.4.5 patch passes lint, typecheck, build, media and translation checks. The production dependency audit reports zero known advisories on the patch.
+- **FAILED.** The featured Shop image renders about 7 px wide at 390 px despite the image loading. The main gallery and product photos loaded. The separate layout fix restored the featured image to 350 px at a 390 px viewport and preserved the desktop grid. Local Chromium verified the image and layout at 390, 768, 900, 901 and 1280 px.
+- **Owner decision.** Replace soft recovered screenshots only when genuine original photos are available. A physical-device favicon and Home Screen check remains open.
+- **Governance.** The Senior Engineer and Project Owner lanes are defined in [Engineering Governance](docs/ENGINEERING_GOVERNANCE.md).
+
+The November baseline and evidence below are historical.
+
+## State recorded on 22 November 2026
 
 `main` is at `5b19f7a` (merge of PR #15, 27 October 2026). GitHub Actions run 40528017292 passed on that commit, and Vercel Production deployment `7362205430` succeeded for the same SHA. `https://cohaivintage.com` returned HTTP 200 on 22 November 2026. `main` remains the authoritative code source.
 
